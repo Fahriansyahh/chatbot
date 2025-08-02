@@ -27,10 +27,10 @@ app.post("/chat", async (req, res) => {
   try {
     const response = await openai.chat.completions.create({
       model: "gpt-3.5-turbo",
-      messages: [{ role: "user", content: message }],
+      input: [{ role: "user", content: message }],
     });
 
-    res.json({ reply: response.choices[0].message.content });
+    res.json({  reply: response.output[0].content[0].text });
   } catch (error) {
     console.error("Error:", error);
     res.status(500).json({ error: "Failed to fetch from OpenAI" });
