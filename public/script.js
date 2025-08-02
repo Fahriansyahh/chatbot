@@ -14,6 +14,8 @@ async function sendMessage() {
   body: JSON.stringify({ message: userMessage })
 });
 
+console.log(res)
+
 if (!res.ok) {
   chatBox.innerHTML += `<div><strong>Bot:</strong> Gagal mengambil respons.</div>`;
   return;
